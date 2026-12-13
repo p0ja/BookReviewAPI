@@ -613,6 +613,7 @@ class BooksControllerTest extends ApiTestCase
             ->setParameter('at', $longAgo, Types::DATETIME_IMMUTABLE)
             ->setParameter('id', $id)
             ->execute();
+        $entityManager->clear();
 
         $this->requestJson('PATCH', '/books/'.$id, ['authors' => [['name' => 'New Author']]]);
         self::assertResponseIsSuccessful();
