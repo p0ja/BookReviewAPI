@@ -15,3 +15,7 @@ updates:
     groups:
       minor-and-patch:
         update-types: [minor, patch]
+    # A Symfony major upgrade is done on purpose, not as one PR per package.
+    ignore:
+      - dependency-name: "symfony/*"
+        update-types: ["version-update:semver-major"]
