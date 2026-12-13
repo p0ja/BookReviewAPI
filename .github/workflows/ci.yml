@@ -7,6 +7,9 @@ on:
   pull_request: ~
   workflow_dispatch: ~
 
+permissions:
+  contents: read
+
 concurrency:
   group: ${{ github.workflow }}-${{ github.head_ref || github.run_id }}
   cancel-in-progress: true
@@ -33,7 +36,7 @@ jobs:
             compose.override.yaml
           set: |
             *.cache-from=type=gha,scope=${{github.ref}}
-            *.cache-from=type=gha,scope=refs/heads/main
+            *.cache-from=type=gha,scope=refs/heads/master
             *.cache-to=type=gha,scope=${{github.ref}},mode=max
       -
         name: Start services
