@@ -29,6 +29,7 @@ jobs:
         name: Build Docker images
         uses: docker/bake-action@v6
         with:
+          source: .
           pull: true
           load: true
           files: |
