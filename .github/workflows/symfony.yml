@@ -39,12 +39,12 @@ jobs:
       with:
         php-version: ${{ env.PHP_VERSION }}
         extensions: pdo_pgsql
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Copy .env.test.local
       run: php -r "file_exists('.env.test.local') || copy('.env.test', '.env.test.local');"
     - name: Cache Composer packages
       id: composer-cache
-      uses: actions/cache@v3
+      uses: actions/cache@v6
       with:
         path: vendor
         key: ${{ runner.os }}-php${{ env.PHP_VERSION }}-${{ hashFiles('**/composer.lock') }}
