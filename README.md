@@ -125,7 +125,7 @@ composer phpstan
 The API and repository tests use the test database (app_test), so the database service must be running. Foundry builds it with the migrations, so it has the same indexes as production, and each test runs in a transaction that is rolled back.
 docker compose exec php composer test
 
-Any deprecation notice fails the run (failOnDeprecation in phpunit.dist.xml).
+A deprecation triggered by the project's code, or by a package it calls, fails the run (failOnDeprecation in phpunit.dist.xml). One that a package triggers in another package is ignored (ignoreIndirectDeprecations), since only an update of that package can fix it.
 
 From the host, point the tests at the database port published by compose.override.yaml:
 DATABASE_URL='postgresql://app:postgres@127.0.0.1:5432/app?serverVersion=16&charset=utf8' php bin/phpunit
